@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Bonana X - Official Value List</title>
+  <style>
+    /* Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0f111a;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #f39c12;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      color: #8a8d9b;
+      font-size: 1rem;
+    }
+
+    /* Search & Filter Bar */
+    .controls {
+      max-width: 1000px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid #2a2d3d;
+      background-color: #181b28;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: #f39c12;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #181b28;
+      color: #a0a5b5;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background-color: #f39c12;
+      color: #111;
+    }
+
+    /* Pet Grid */
+    .pet-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .pet-card {
+      background-color: #181b28;
+      border-radius: 12px;
+      padding: 15px;
+      border: 1px solid #232738;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pet-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(243, 156, 18, 0.15);
+    }
+
+    .pet-image {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 15px;
+      background-color: #0f111a;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .pet-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* Rarity Badge Colors */
+    .badge-titanic { background: #e74c3c; color: white; }
+    .badge-huge { background: #9b59b6; color: white; }
+    .badge-exclusive { background: #3498db; color: white; }
+    .badge-legendary { background: #f1c40f; color: black; }
+
+    .pet-details {
+      width: 100%;
+      border-top: 1px solid #232738;
+      padding-top: 10px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .detail-label {
+      color: #8a8d9b;
+    }
+
+    .detail-value {
+      font-weight: bold;
+      color: #2ecc71;
+    }
+
+    .demand-high { color: #2ecc71; }
+    .demand-medium { color: #f1c40f; }
+    .demand-low { color: #e74c3c; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍌 Pet Bonana X Values</h1>
+    <p>Live Trading & Value Database</p>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="Search pets by name..." />
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterPets('all')">All</button>
+      <button class="filter-btn" onclick="filterPets('titanic')">Titanic</button>
+      <button class="filter-btn" onclick="filterPets('huge')">Huge</button>
+      <button class="filter-btn" onclick="filterPets('exclusive')">Exclusive</button>
+      <button class="filter-btn" onclick="filterPets('legendary')">Legendary</button>
+    </div>
+  </div>
+
+  <main class="pet-grid" id="petGrid">
+    <!-- Pets will be generated dynamically via JavaScript -->
+  </main>
+
+  <script>
+    // EDIT YOUR PET VALUES AND DATA HERE
+    const petsData = [
+      {
+        name: "Titanic Banana Dragon",
+        rarity: "titanic",
+        value: "500,000 Gems",
+        demand: "High",
+        image: "https://via.placeholder.com/100/e74c3c/ffffff?text=Dragon"
+      },
+      {
+        name: "Huge Golden Bonana",
+        rarity: "huge",
+        value: "85,000 Gems",
+        demand: "Medium",
+        image: "https://via.placeholder.com/100/9b59b6/ffffff?text=Bonana"
+      },
+      {
+        name: "Exclusive Cyber Monkey",
+        rarity: "exclusive",
+        value: "12,500 Gems",
+        demand: "High",
+        image: "https://via.placeholder.com/100/3498db/ffffff?text=Monkey"
+      },
+      {
+        name: "Legendary Lava Cat",
+        rarity: "legendary",
+        value: "1,200 Gems",
+        demand: "Low",
+        image: "https://via.placeholder.com/100/f1c40f/000000?text=Cat"
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    function renderPets() {
+      const grid = document.getElementById('petGrid');
+      const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+      
+      grid.innerHTML = '';
+
+      const filteredPets = petsData.filter(pet => {
+        const matchesCategory = currentFilter === 'all' || pet.rarity === currentFilter;
+        const matchesSearch = pet.name.toLowerCase().includes(searchQuery);
+        return matchesCategory && matchesSearch;
+      });
+
+      filteredPets.forEach(pet => {
+        const demandClass = `demand-${pet.demand.toLowerCase()}`;
+        
+        const card = document.createElement('div');
+        card.className = 'pet-card';
+        card.innerHTML = `
+          <img src="${pet.image}" alt="${pet.name}" class="pet-image" />
+          <div class="pet-name">${pet.name}</div>
+          <span class="badge badge-${pet.rarity}">${pet.rarity}</span>
+          <div class="pet-details">
+            <div class="detail-row">
+              <span class="detail-label">Value:</span>
+              <span class="detail-value">${pet.value}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Demand:</span>
+              <span class="${demandClass}">${pet.demand}</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterPets(category) {
+      currentFilter = category;
+      
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      renderPets();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderPets);
+
+    // Initial load
+    renderPets();
+  </script>
+</body>
+</html>
